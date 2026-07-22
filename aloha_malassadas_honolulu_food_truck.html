@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aloha Malassadas | Honolulu's Favorite Hot & Fresh Food Truck</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Fredoka & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              gold: '#F59E0B',
+              warm: '#D97706',
+              crisp: '#B45309',
+              coral: '#FF6B6B',
+              teal: '#0D9488',
+              cream: '#FFFBEB',
+              dark: '#1C1917',
+              pink: '#F43F5E'
+            }
+          },
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFFBEB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F59E0B;
+      border-radius: 5px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D97706;
+    }
+
+    .sugar-dusted {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+    .animate-float {
+      animation: float 4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="font-sans bg-brand-cream text-brand-dark antialiased selection:bg-brand-gold selection:text-white">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="bg-brand-warm text-white text-xs sm:text-sm font-semibold px-4 py-2 text-center flex items-center justify-center gap-2 shadow-sm">
+    <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+    <span>TRUCK STATUS: <strong>PARKED @ SALT KAKA'AKO</strong> — Hot batch ready now!</span>
+    <a href="#locations" class="underline hover:text-amber-200 transition text-xs ml-2 font-bold">Get Directions →</a>
+  </div>
+
+  <!-- NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 bg-brand-cream/90 backdrop-blur-md border-b border-amber-200/60 transition-all duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-warm to-brand-gold flex items-center justify-center text-white text-xl font-bold shadow-md shadow-amber-500/20 group-hover:scale-105 transition-transform">
+          <i class="fa-solid fa-cookie-bite"></i>
+        </div>
+        <div>
+          <span class="font-display font-bold text-2xl tracking-wide text-brand-dark block leading-none">ALOHA</span>
+          <span class="text-xs font-bold text-brand-warm uppercase tracking-widest block mt-0.5">Malassadas Truck • Oahu</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8 font-semibold text-sm text-stone-700">
+        <a href="#menu" class="hover:text-brand-warm transition">Menu</a>
+        <a href="#builder" class="hover:text-brand-warm transition flex items-center gap-1.5">
+          <span class="bg-amber-100 text-brand-crisp text-xs px-2 py-0.5 rounded-full font-bold">Popular</span>
+          Build a Box
+        </a>
+        <a href="#locations" class="hover:text-brand-warm transition">Truck Schedule</a>
+        <a href="#about" class="hover:text-brand-warm transition">Our Story</a>
+        <a href="#catering" class="hover:text-brand-warm transition">Catering</a>
+      </nav>
+
+      <!-- Action Button -->
+      <div class="hidden sm:flex items-center gap-3">
+        <button onclick="openBoxModal()" class="relative bg-gradient-to-r from-brand-gold to-brand-warm hover:from-amber-500 hover:to-amber-700 text-white font-bold px-5 py-2.5 rounded-full shadow-lg shadow-amber-500/25 hover:shadow-xl hover:scale-105 transition duration-200 flex items-center gap-2">
+          <i class="fa-solid fa-box-open"></i>
+          <span>Order Box</span>
+          <span id="cart-count-badge" class="bg-white text-brand-warm text-xs rounded-full w-5 h-5 flex items-center justify-center font-extrabold ml-1 shadow-sm">0</span>
+        </button>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden text-stone-800 text-2xl p-2 focus:outline-none" aria-label="Toggle Navigation">
+        <i class="fa-solid fa-bars-staggered"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Menu Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-brand-cream border-b border-amber-200 px-4 pt-2 pb-6 space-y-3">
+      <a href="#menu" class="block py-2 text-stone-800 font-bold hover:text-brand-warm">Menu</a>
+      <a href="#builder" class="block py-2 text-stone-800 font-bold hover:text-brand-warm">Build a Box</a>
+      <a href="#locations" class="block py-2 text-stone-800 font-bold hover:text-brand-warm">Truck Schedule</a>
+      <a href="#about" class="block py-2 text-stone-800 font-bold hover:text-brand-warm">Our Story</a>
+      <a href="#catering" class="block py-2 text-stone-800 font-bold hover:text-brand-warm">Catering</a>
+      <button onclick="openBoxModal()" class="w-full bg-brand-warm text-white font-bold py-3 rounded-xl shadow mt-2 flex items-center justify-center gap-2">
+        <i class="fa-solid fa-box-open"></i> Order Your Box
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative overflow-hidden pt-8 pb-16 lg:py-24 sugar-dusted">
+    <!-- Background Accents -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-amber-300/30 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 -left-24 w-80 h-80 bg-rose-300/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Hero Text -->
+        <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+          <div class="inline-flex items-center gap-2 bg-amber-100/90 border border-amber-300 text-brand-crisp px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold shadow-xs">
+            <span class="text-base">🌺</span> Authentic Hawaiian-Portuguese Doughnuts
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold text-brand-dark tracking-tight leading-[1.1]">
+            Golden, Crispy & <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-warm via-brand-gold to-brand-coral">Piping Hot</span> in Honolulu!
+          </h1>
+
+          <p class="text-stone-600 text-lg sm:text-xl max-w-2xl mx-auto lg:mx-0 font-medium leading-relaxed">
+            Handcrafted daily from our family recipe. Rolled in local sugars and packed generously with coconut Haupia, Guava lava, Lilikoi, and rich Ube cream.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#builder" class="w-full sm:w-auto bg-gradient-to-r from-brand-warm to-brand-gold hover:from-amber-600 hover:to-amber-500 text-white text-center font-bold px-8 py-4 rounded-2xl shadow-lg shadow-amber-500/30 hover:scale-[1.02] transition duration-200 text-lg flex items-center justify-center gap-3">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Build Custom Box
+            </a>
+            <a href="#locations" class="w-full sm:w-auto bg-white border-2 border-amber-200 hover:border-brand-warm text-stone-800 hover:text-brand-warm text-center font-bold px-7 py-4 rounded-2xl shadow-sm hover:shadow transition duration-200 text-lg flex items-center justify-center gap-2">
+              <i class="fa-solid fa-location-dot text-brand-coral"></i> Find Our Truck
+            </a>
+          </div>
+
+          <!-- Social Proof Badges -->
+          <div class="pt-6 border-t border-amber-200/80 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-stone-600 text-sm font-semibold">
+            <div class="flex items-center gap-2">
+              <div class="flex text-amber-500 text-base">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <span class="text-stone-800 font-bold">4.9/5</span> (1,200+ Reviews)
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-fire text-brand-coral text-base"></i>
+              <span>Fried Fresh to Order</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-heart text-rose-500 text-base"></i>
+              <span>Local Island Ingredients</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual Graphic / Card -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative mx-auto max-w-md lg:max-w-none">
+            <!-- Decorative Glow -->
+            <div class="absolute inset-0 bg-gradient-to-tr from-brand-gold/40 to-brand-coral/30 rounded-3xl blur-2xl transform rotate-3"></div>
+
+            <!-- Card Frame -->
+            <div class="relative bg-white border-2 border-amber-100 rounded-3xl p-4 sm:p-6 shadow-2xl overflow-hidden">
+              <div class="relative h-72 sm:h-80 rounded-2xl overflow-hidden bg-amber-100 group">
+                <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80" 
+                     alt="Hot Hawaiian Malassadas coated in sugar" 
+                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                     onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=800&q=80';">
+                
+                <!-- Floating Badge on Image -->
+                <div class="absolute top-3 left-3 bg-brand-dark/80 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5">
+                  <i class="fa-solid fa-crown text-amber-400"></i> Local Oahu Favorite
+                </div>
+
+                <div class="absolute bottom-3 right-3 bg-white/90 backdrop-blur-md text-brand-dark font-display font-bold px-4 py-1.5 rounded-xl text-sm shadow">
+                  ✨ Warm & Fluffy
+                </div>
+              </div>
+
+              <!-- Live Quick Status Card Inside Hero Visual -->
+              <div class="mt-4 p-4 bg-amber-50 rounded-2xl border border-amber-200/80 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-brand-warm text-white flex items-center justify-center text-lg font-bold shadow-sm">
+                    <i class="fa-solid fa-truck-monster"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs font-bold text-stone-500 uppercase">Today's Stop</div>
+                    <div class="text-sm font-extrabold text-stone-800">SALT at Kaka'ako</div>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <div class="text-xs font-bold text-emerald-600 bg-emerald-100 px-2.5 py-1 rounded-full inline-block">Open Now</div>
+                  <div class="text-xs text-stone-500 mt-1">Closes 4:00 PM</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Sticker -->
+            <div class="absolute -bottom-6 -left-6 bg-brand-coral text-white p-4 rounded-2xl shadow-xl transform -rotate-6 hidden sm:block animate-float">
+              <p class="font-display font-bold text-lg leading-tight">100% Made With</p>
+              <p class="text-xs font-semibold uppercase tracking-wider text-rose-100">Aloha Spirit 🤙</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE LOCATION TRACKER & SCHEDULE SECTION -->
+  <section id="locations" class="py-16 bg-white border-y border-amber-200/60 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-brand-warm font-bold text-sm uppercase tracking-widest block mb-1">Find the Truck</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-dark">Weekly Island Schedule</h2>
+        <p class="text-stone-600 mt-2 font-medium">We roll across Honolulu to bring hot malassadas straight to your neighborhood.</p>
+      </div>
+
+      <!-- Days Grid / Interactive Schedule -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Day 1: Kakaako -->
+        <div class="bg-amber-50/60 border-2 border-amber-300 rounded-3xl p-6 relative hover:shadow-lg transition duration-200">
+          <div class="absolute -top-3 right-4 bg-emerald-500 text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
+            Today
+          </div>
+          <div class="text-brand-warm font-display font-bold text-lg">Mon - Wed</div>
+          <h3 class="text-xl font-bold text-brand-dark mt-1">SALT at Kaka'ako</h3>
+          <p class="text-stone-500 text-sm mt-1"><i class="fa-solid fa-map-pin text-brand-coral mr-1"></i> 691 Auahi St, Honolulu</p>
+          <div class="mt-4 pt-4 border-t border-amber-200/80 flex justify-between items-center text-sm font-semibold text-stone-700">
+            <span><i class="fa-regular fa-clock text-amber-600 mr-1"></i> 7:30 AM - 4:00 PM</span>
+          </div>
+          <a href="https://maps.google.com" target="_blank" class="mt-4 w-full bg-white border border-amber-300 hover:bg-amber-100 text-brand-crisp text-xs font-bold py-2 rounded-xl text-center block transition">
+            Open in Maps <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+          </a>
+        </div>
+
+        <!-- Day 2: Waikiki -->
+        <div class="bg-stone-50 border border-stone-200 rounded-3xl p-6 hover:border-amber-300 hover:shadow-lg transition duration-200">
+          <div class="text-stone-400 font-display font-bold text-lg">Thursday</div>
+          <h3 class="text-xl font-bold text-brand-dark mt-1">Waikiki Beach Pop-Up</h3>
+          <p class="text-stone-500 text-sm mt-1"><i class="fa-solid fa-map-pin text-brand-coral mr-1"></i> Kalakaua Ave (Near Duke Statue)</p>
+          <div class="mt-4 pt-4 border-t border-stone-200 flex justify-between items-center text-sm font-semibold text-stone-700">
+            <span><i class="fa-regular fa-clock text-amber-600 mr-1"></i> 8:00 AM - 6:00 PM</span>
+          </div>
+          <a href="https://maps.google.com" target="_blank" class="mt-4 w-full bg-white border border-stone-200 hover:bg-stone-100 text-stone-700 text-xs font-bold py-2 rounded-xl text-center block transition">
+            Open in Maps <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+          </a>
+        </div>
+
+        <!-- Day 3: Diamond Head -->
+        <div class="bg-stone-50 border border-stone-200 rounded-3xl p-6 hover:border-amber-300 hover:shadow-lg transition duration-200">
+          <div class="text-stone-400 font-display font-bold text-lg">Friday</div>
+          <h3 class="text-xl font-bold text-brand-dark mt-1">Diamond Head Market</h3>
+          <p class="text-stone-500 text-sm mt-1"><i class="fa-solid fa-map-pin text-brand-coral mr-1"></i> Kapiolani Community College</p>
+          <div class="mt-4 pt-4 border-t border-stone-200 flex justify-between items-center text-sm font-semibold text-stone-700">
+            <span><i class="fa-regular fa-clock text-amber-600 mr-1"></i> 7:00 AM - 2:00 PM</span>
+          </div>
+          <a href="https://maps.google.com" target="_blank" class="mt-4 w-full bg-white border border-stone-200 hover:bg-stone-100 text-stone-700 text-xs font-bold py-2 rounded-xl text-center block transition">
+            Open in Maps <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+          </a>
+        </div>
+
+        <!-- Day 4: North Shore -->
+        <div class="bg-stone-50 border border-stone-200 rounded-3xl p-6 hover:border-amber-300 hover:shadow-lg transition duration-200">
+          <div class="text-stone-400 font-display font-bold text-lg">Sat - Sun</div>
+          <h3 class="text-xl font-bold text-brand-dark mt-1">Haleiwa Town Spot</h3>
+          <p class="text-stone-500 text-sm mt-1"><i class="fa-solid fa-map-pin text-brand-coral mr-1"></i> Kamehameha Hwy, Haleiwa</p>
+          <div class="mt-4 pt-4 border-t border-stone-200 flex justify-between items-center text-sm font-semibold text-stone-700">
+            <span><i class="fa-regular fa-clock text-amber-600 mr-1"></i> 8:00 AM - 5:00 PM</span>
+          </div>
+          <a href="https://maps.google.com" target="_blank" class="mt-4 w-full bg-white border border-stone-200 hover:bg-stone-100 text-stone-700 text-xs font-bold py-2 rounded-xl text-center block transition">
+            Open in Maps <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Live GPS Banner -->
+      <div class="mt-8 bg-gradient-to-r from-stone-900 to-stone-800 rounded-2xl p-6 text-white flex flex-col md:flex-row items-center justify-between gap-4 shadow-xl">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full bg-brand-gold/20 flex items-center justify-center text-brand-gold text-2xl flex-shrink-0">
+            <i class="fa-solid fa-compass"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-lg">Need live GPS tracking?</h4>
+            <p class="text-stone-300 text-sm">Follow our Instagram story @AlohaMalassadas for real-time truck position & hot batch alerts!</p>
+          </div>
+        </div>
+        <a href="https://instagram.com" target="_blank" class="bg-brand-gold hover:bg-brand-warm text-stone-900 font-bold px-5 py-2.5 rounded-xl text-sm transition whitespace-nowrap">
+          <i class="fa-brands fa-instagram mr-1.5"></i> Follow Live Updates
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INTERACTIVE MENU SECTION -->
+  <section id="menu" class="py-20 sugar-dusted">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-brand-warm font-bold text-sm uppercase tracking-widest block mb-1">Fresh & Made To Order</span>
+        <h2 class="font-display text-4xl font-extrabold text-brand-dark">Our Malassada Menu</h2>
+        <p class="text-stone-600 mt-2 font-medium">Single orders available at the truck or build your mixed box below!</p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-12" id="menu-filters">
+        <button onclick="filterMenu('all')" class="menu-filter-btn active bg-brand-warm text-white font-bold px-5 py-2 rounded-full text-sm shadow transition">All Flavors</button>
+        <button onclick="filterMenu('sugars')" class="menu-filter-btn bg-white hover:bg-amber-100 border border-amber-200 text-stone-700 font-bold px-5 py-2 rounded-full text-sm transition">Classic Sugars</button>
+        <button onclick="filterMenu('fillings')" class="menu-filter-btn bg-white hover:bg-amber-100 border border-amber-200 text-stone-700 font-bold px-5 py-2 rounded-full text-sm transition">Cream Filled</button>
+        <button onclick="filterMenu('drinks')" class="menu-filter-btn bg-white hover:bg-amber-100 border border-amber-200 text-stone-700 font-bold px-5 py-2 rounded-full text-sm transition">Island Drinks</button>
+      </div>
+
+      <!-- Menu Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="menu-grid">
+        
+        <!-- Item 1 -->
+        <div class="menu-card sugars bg-white rounded-3xl p-5 border border-amber-200/80 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="relative h-48 rounded-2xl overflow-hidden bg-amber-100 mb-4">
+              <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80" alt="Cinnamon Sugar Malassada" class="w-full h-full object-cover">
+              <span class="absolute top-3 right-3 bg-brand-warm text-white text-xs font-extrabold px-3 py-1 rounded-full">$2.25 ea</span>
+            </div>
+            <div class="flex items-start justify-between">
+              <h3 class="font-display font-bold text-xl text-brand-dark">Classic Cinnamon Sugar</h3>
+              <span class="bg-amber-100 text-amber-800 text-[10px] font-extrabold px-2 py-0.5 rounded uppercase">Traditional</span>
+            </div>
+            <p class="text-stone-500 text-sm mt-2 leading-relaxed">Golden fried dough rolled hot in refined cane sugar and organic Saigon cinnamon.</p>
+          </div>
+          <button onclick="addSingleToBox('Classic Cinnamon Sugar', 2.25)" class="mt-4 w-full bg-amber-50 hover:bg-brand-gold hover:text-white text-brand-crisp font-bold py-2.5 rounded-xl border border-amber-200 text-sm transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-plus text-xs"></i> Add to Box
+          </button>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="menu-card sugars bg-white rounded-3xl p-5 border border-amber-200/80 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="relative h-48 rounded-2xl overflow-hidden bg-amber-100 mb-4">
+              <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=600&q=80" alt="Li Hing Mui Sugar" class="w-full h-full object-cover">
+              <span class="absolute top-3 right-3 bg-brand-warm text-white text-xs font-extrabold px-3 py-1 rounded-full">$2.50 ea</span>
+            </div>
+            <div class="flex items-start justify-between">
+              <h3 class="font-display font-bold text-xl text-brand-dark">Li Hing Mui Dust</h3>
+              <span class="bg-rose-100 text-rose-800 text-[10px] font-extrabold px-2 py-0.5 rounded uppercase">Local Fav</span>
+            </div>
+            <p class="text-stone-500 text-sm mt-2 leading-relaxed">Tossed in sweet and tangy plum powder. The ultimate Hawaii island flavor experience!</p>
+          </div>
+          <button onclick="addSingleToBox('Li Hing Mui Dust', 2.50)" class="mt-4 w-full bg-amber-50 hover:bg-brand-gold hover:text-white text-brand-crisp font-bold py-2.5 rounded-xl border border-amber-200 text-sm transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-plus text-xs"></i> Add to Box
+          </button>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="menu-card fillings bg-white rounded-3xl p-5 border border-amber-200/80 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="relative h-48 rounded-2xl overflow-hidden bg-amber-100 mb-4">
+              <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=600&q=80" alt="Haupia Coconut Filling" class="w-full h-full object-cover">
+              <span class="absolute top-3 right-3 bg-brand-warm text-white text-xs font-extrabold px-3 py-1 rounded-full">$3.50 ea</span>
+            </div>
+            <div class="flex items-start justify-between">
+              <h3 class="font-display font-bold text-xl text-brand-dark">Haupia Coconut Cream</h3>
+              <span class="bg-teal-100 text-teal-800 text-[10px] font-extrabold px-2 py-0.5 rounded uppercase">Bestseller</span>
+            </div>
+            <p class="text-stone-500 text-sm mt-2 leading-relaxed">Filled with rich, silky Hawaiian coconut pudding. Smooth, cooling, and decadent.</p>
+          </div>
+          <button onclick="addSingleToBox('Haupia Coconut Cream', 3.50)" class="mt-4 w-full bg-amber-50 hover:bg-brand-gold hover:text-white text-brand-crisp font-bold py-2.5 rounded-xl border border-amber-200 text-sm transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-plus text-xs"></i> Add to Box
+          </button>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="menu-card fillings bg-white rounded-3xl p-5 border border-amber-200/80 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="relative h-48 rounded-2xl overflow-hidden bg-amber-100 mb-4">
+              <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" alt="Guava Lava Cream" class="w-full h-full object-cover">
+              <span class="absolute top-3 right-3 bg-brand-warm text-white text-xs font-extrabold px-3 py-1 rounded-full">$3.50 ea</span>
+            </div>
+            <div class="flex items-start justify-between">
+              <h3 class="font-display font-bold text-xl text-brand-dark">Guava Lava Burst</h3>
+              <span class="bg-pink-100 text-pink-800 text-[10px] font-extrabold px-2 py-0.5 rounded uppercase">Tropical</span>
+            </div>
+            <p class="text-stone-500 text-sm mt-2 leading-relaxed">Stuffed with tangy pink guava curd made from locally harvested Oahu guavas.</p>
+          </div>
+          <button onclick="addSingleToBox('Guava Lava Burst', 3.50)" class="mt-4 w-full bg-amber-50 hover:bg-brand-gold hover:text-white text-brand-crisp font-bold py-2.5 rounded-xl border border-amber-200 text-sm transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-plus text-xs"></i> Add to Box
+          </button>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="menu-card fillings bg-white rounded-3xl p-5 border border-amber-200/80 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="relative h-48 rounded-2xl overflow-hidden bg-amber-100 mb-4">
+              <img src="https://images.unsplash.com/photo-1579372786545-d24232daf58c?auto=format&fit=crop&w=600&q=80" alt="Ube Taro Custard" class="w-full h-full object-cover">
+              <span class="absolute top-3 right-3 bg-brand-warm text-white text-xs font-extrabold px-3 py-1 rounded-full">$3.75 ea</span>
+            </div>
+            <div class="flex items-start justify-between">
+              <h3 class="font-display font-bold text-xl text-brand-dark">Royal Purple Ube</h3>
+              <span class="bg-purple-100 text-purple-800 text-[10px] font-extrabold px-2 py-0.5 rounded uppercase">Popular</span>
+            </div>
+            <p class="text-stone-500 text-sm mt-2 leading-relaxed">Velvety purple yam cream with subtle notes of vanilla and toasted coconut.</p>
+          </div>
+          <button onclick="addSingleToBox('Royal Purple Ube', 3.75)" class="mt-4 w-full bg-amber-50 hover:bg-brand-gold hover:text-white text-brand-crisp font-bold py-2.5 rounded-xl border border-amber-200 text-sm transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-plus text-xs"></i> Add to Box
+          </button>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="menu-card drinks bg-white rounded-3xl p-5 border border-amber-200/80 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="relative h-48 rounded-2xl overflow-hidden bg-amber-100 mb-4">
+              <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=600&q=80" alt="Cold Brew Kona Coffee" class="w-full h-full object-cover">
+              <span class="absolute top-3 right-3 bg-brand-warm text-white text-xs font-extrabold px-3 py-1 rounded-full">$5.00</span>
+            </div>
+            <div class="flex items-start justify-between">
+              <h3 class="font-display font-bold text-xl text-brand-dark">100% Kona Cold Brew</h3>
+              <span class="bg-amber-100 text-amber-800 text-[10px] font-extrabold px-2 py-0.5 rounded uppercase">Big Island</span>
+            </div>
+            <p class="text-stone-500 text-sm mt-2 leading-relaxed">Smooth 16-hour cold brew made with premium Big Island Kona coffee beans. Perfect pairing!</p>
+          </div>
+          <button onclick="alert('Drinks can be added at checkout or directly at the truck counter!')" class="mt-4 w-full bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold py-2.5 rounded-xl border border-stone-200 text-sm transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-mug-hot"></i> Order at Truck
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE BOX BUILDER SECTION -->
+  <section id="builder" class="py-20 bg-gradient-to-b from-amber-500 to-brand-warm text-white relative overflow-hidden">
+    <!-- Background Design Elements -->
+    <div class="absolute inset-0 sugar-dusted opacity-20"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="bg-white/20 backdrop-blur-md text-white text-xs font-extrabold uppercase px-4 py-1.5 rounded-full inline-block mb-3">
+          ✨ Mix & Match Interactive Box
+        </span>
+        <h2 class="font-display text-4xl sm:text-5xl font-extrabold">Build Your Malassada Box</h2>
+        <p class="text-amber-100 mt-2 text-lg">Pick your box size and fill it with your favorite sugar coatings and fresh creams!</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Builder Controls Left -->
+        <div class="lg:col-span-7 bg-white text-brand-dark rounded-3xl p-6 sm:p-8 shadow-2xl">
+          
+          <!-- Step 1: Select Box Size -->
+          <div class="mb-8">
+            <label class="font-display font-bold text-xl block mb-3 text-stone-800">1. Select Box Size</label>
+            <div class="grid grid-cols-2 gap-4">
+              
+              <button onclick="setBoxSize(6)" id="box-btn-6" class="box-size-btn border-2 border-brand-warm bg-amber-50 p-4 rounded-2xl flex flex-col items-center justify-center text-center transition hover:shadow-md">
+                <span class="font-display font-bold text-2xl text-brand-warm">Half Dozen (6)</span>
+                <span class="text-stone-500 text-xs mt-1 font-semibold">$18.00 Fixed Price</span>
+              </button>
+
+              <button onclick="setBoxSize(12)" id="box-btn-12" class="box-size-btn border-2 border-stone-200 bg-white p-4 rounded-2xl flex flex-col items-center justify-center text-center transition hover:shadow-md">
+                <span class="font-display font-bold text-2xl text-stone-700">Full Dozen (12)</span>
+                <span class="text-stone-500 text-xs mt-1 font-semibold">$32.00 (Save $4.00!)</span>
+              </button>
+
+            </div>
+          </div>
+
+          <!-- Step 2: Choose Flavors -->
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <label class="font-display font-bold text-xl text-stone-800">2. Pick Flavors</label>
+              <span id="flavor-counter" class="text-xs font-extrabold text-brand-warm bg-amber-100 px-3 py-1 rounded-full">
+                0 / 6 Selected
+              </span>
+            </div>
+
+            <!-- Flavor Buttons list -->
+            <div class="space-y-3" id="flavor-options-list">
+              <!-- Dynamically rendered by JS -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Box Visual Summary Right -->
+        <div class="lg:col-span-5 bg-stone-900 rounded-3xl p-6 sm:p-8 text-white shadow-2xl border border-stone-800 sticky top-28">
+          <div class="flex items-center justify-between border-b border-stone-800 pb-4">
+            <h3 class="font-display font-bold text-2xl text-amber-400">Box Contents</h3>
+            <span id="box-type-label" class="text-xs bg-stone-800 text-stone-300 font-bold px-3 py-1 rounded-full">Half Dozen</span>
+          </div>
+
+          <!-- Visual Slot Grid -->
+          <div id="visual-slots-grid" class="grid grid-cols-3 gap-3 my-6">
+            <!-- Slots rendered via JS -->
+          </div>
+
+          <!-- Price Summary -->
+          <div class="space-y-2 border-t border-stone-800 pt-4 text-sm text-stone-400">
+            <div class="flex justify-between">
+              <span>Subtotal:</span>
+              <span id="box-subtotal-price" class="text-white font-bold">$18.00</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Oahu Sales Tax (4.712%):</span>
+              <span id="box-tax-price" class="text-white font-bold">$0.85</span>
+            </div>
+            <div class="flex justify-between text-lg font-bold text-white pt-2 border-t border-stone-800">
+              <span>Total:</span>
+              <span id="box-total-price" class="text-amber-400">$18.85</span>
+            </div>
+          </div>
+
+          <button onclick="confirmOrder()" id="box-submit-btn" disabled class="mt-6 w-full bg-stone-700 text-stone-400 font-bold py-4 rounded-2xl transition flex items-center justify-center gap-2 cursor-not-allowed">
+            <span>Fill Box to Order</span>
+          </button>
+          <p class="text-[11px] text-stone-500 text-center mt-2">Pick up hot at our food truck or schedule ahead.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- OUR STORY SECTION -->
+  <section id="about" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-6 relative">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80" alt="Food truck cooking fresh malassadas" class="w-full h-96 object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6 text-white">
+              <span class="text-amber-400 font-bold text-xs uppercase tracking-widest">Est. 2018 • Honolulu, HI</span>
+              <h3 class="font-display text-2xl font-bold mt-1">Made with Grandma Maria's Recipe</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-6">
+          <span class="text-brand-warm font-bold text-sm uppercase tracking-widest">The Aloha Tradition</span>
+          <h2 class="font-display text-4xl font-extrabold text-brand-dark">From Madeira to Oahu with Love</h2>
+          <p class="text-stone-600 leading-relaxed font-medium">
+            Malassadas were brought to Hawaii in the 19th century by Portuguese immigrants who came to work in the sugar cane plantations. Fast forward to today—our family truck honors that sweet heritage with every batch we fry!
+          </p>
+          <p class="text-stone-600 leading-relaxed font-medium">
+            We proof our dough slowly overnight for maximum airiness, fry in high-temp clean oil for zero grease, and inject our fillings strictly after ordering so every bite is piping warm and golden crisp.
+          </p>
+
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-stone-200">
+            <div>
+              <div class="font-display text-3xl font-extrabold text-brand-warm">100%</div>
+              <div class="text-xs text-stone-500 font-bold uppercase mt-1">Fresh Scratch Made</div>
+            </div>
+            <div>
+              <div class="font-display text-3xl font-extrabold text-brand-warm">500k+</div>
+              <div class="text-xs text-stone-500 font-bold uppercase mt-1">Malassadas Fried</div>
+            </div>
+            <div>
+              <div class="font-display text-3xl font-extrabold text-brand-warm">#1</div>
+              <div class="text-xs text-stone-500 font-bold uppercase mt-1">Honolulu Truck '24</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOMER REVIEWS / ALOHA WALL -->
+  <section class="py-20 bg-amber-50/50 border-y border-amber-200/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-brand-warm font-bold text-sm uppercase tracking-widest block mb-1">Local Mahalo</span>
+        <h2 class="font-display text-4xl font-extrabold text-brand-dark">Loved by Locals & Visitors</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Review 1 -->
+        <div class="bg-white p-6 rounded-3xl border border-amber-200/80 shadow-sm relative">
+          <div class="text-amber-400 text-sm mb-3">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-stone-700 text-sm leading-relaxed italic">"Hands down the best Haupia filled malassadas on Oahu! We caught their truck at Kaka'ako SALT and the dough was so hot and fluffy."</p>
+          <div class="mt-4 pt-4 border-t border-stone-100 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 font-bold flex items-center justify-center">K</div>
+            <div>
+              <div class="font-bold text-stone-800 text-sm">Keanu M.</div>
+              <div class="text-xs text-stone-400">Kailua Local</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="bg-white p-6 rounded-3xl border border-amber-200/80 shadow-sm relative">
+          <div class="text-amber-400 text-sm mb-3">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-stone-700 text-sm leading-relaxed italic">"The Li Hing Mui sugar coating is a game changer! Worth hunting down their schedule. Super friendly staff with real Hawaiian hospitality."</p>
+          <div class="mt-4 pt-4 border-t border-stone-100 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-700 font-bold flex items-center justify-center">S</div>
+            <div>
+              <div class="font-bold text-stone-800 text-sm">Sarah & Dan</div>
+              <div class="text-xs text-stone-400">Visited from Seattle</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="bg-white p-6 rounded-3xl border border-amber-200/80 shadow-sm relative">
+          <div class="text-amber-400 text-sm mb-3">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-stone-700 text-sm leading-relaxed italic">"Hired their truck for our beach wedding reception in Haleiwa! Guests are still talking about the hot Guava cream malassadas months later."</p>
+          <div class="mt-4 pt-4 border-t border-stone-100 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-teal-100 text-teal-700 font-bold flex items-center justify-center">L</div>
+            <div>
+              <div class="font-bold text-stone-800 text-sm">Leilani K.</div>
+              <div class="text-xs text-stone-400">Honolulu, HI</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CATERING & PRIVATE EVENTS INQUIRY SECTION -->
+  <section id="catering" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="bg-gradient-to-br from-brand-dark to-stone-800 rounded-3xl p-8 sm:p-12 text-white shadow-2xl relative overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          <div class="lg:col-span-6 space-y-4">
+            <span class="bg-brand-gold text-brand-dark text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Book Our Truck</span>
+            <h2 class="font-display text-3xl sm:text-5xl font-extrabold leading-tight">Bring Hot Malassadas To Your Event!</h2>
+            <p class="text-stone-300 text-base leading-relaxed">
+              Weddings, corporate luau parties, birthdays, and community gatherings across Oahu. We bring our full mobile truck setup and fry live on site!
+            </p>
+            <ul class="space-y-2 text-sm text-stone-300 font-medium">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Live on-site frying setup</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Custom flavor combinations</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Serves 50 to 1,000+ guests</li>
+            </ul>
+          </div>
+
+          <!-- Quick Contact Form -->
+          <div class="lg:col-span-6 bg-white text-stone-800 p-6 sm:p-8 rounded-2xl shadow-lg">
+            <h3 class="font-display font-bold text-2xl mb-4">Request Event Quote</h3>
+            <form onsubmit="handleCateringSubmit(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-stone-600 mb-1">Your Name</label>
+                <input type="text" required placeholder="e.g. Kai Kalani" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-brand-warm text-sm">
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-stone-600 mb-1">Email Address</label>
+                  <input type="email" required placeholder="kai@example.com" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-brand-warm text-sm">
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-stone-600 mb-1">Phone Number</label>
+                  <input type="tel" required placeholder="(808) 555-0199" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-brand-warm text-sm">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-stone-600 mb-1">Event Date</label>
+                  <input type="date" required class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-brand-warm text-sm">
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-stone-600 mb-1">Estimated Guests</label>
+                  <select class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-brand-warm text-sm">
+                    <option>50 - 100 guests</option>
+                    <option>100 - 250 guests</option>
+                    <option>250+ guests</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="w-full bg-brand-warm hover:bg-amber-600 text-white font-bold py-3 rounded-xl shadow transition duration-200 text-sm">
+                Send Catering Inquiry
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-stone-900 text-stone-400 pt-16 pb-12 border-t border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-12 border-b border-stone-800">
+        
+        <!-- Col 1 -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-brand-warm text-white flex items-center justify-center text-xl font-bold">
+              <i class="fa-solid fa-cookie-bite"></i>
+            </div>
+            <span class="font-display font-bold text-xl text-white">ALOHA MALASSADAS</span>
+          </div>
+          <p class="text-sm text-stone-400 leading-relaxed">
+            Honolulu's premier mobile food truck serving fresh, piping hot Hawaiian malassadas with love and aloha.
+          </p>
+          <div class="flex gap-4 text-lg text-amber-400">
+            <a href="#" class="hover:text-white transition"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="hover:text-white transition"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" class="hover:text-white transition"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" class="hover:text-white transition"><i class="fa-brands fa-yelp"></i></a>
+          </div>
+        </div>
+
+        <!-- Col 2 -->
+        <div>
+          <h4 class="font-display font-bold text-white text-base mb-4">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#menu" class="hover:text-amber-400 transition">Malassada Menu</a></li>
+            <li><a href="#builder" class="hover:text-amber-400 transition">Custom Box Builder</a></li>
+            <li><a href="#locations" class="hover:text-amber-400 transition">Find Truck GPS</a></li>
+            <li><a href="#about" class="hover:text-amber-400 transition">Our Island Story</a></li>
+            <li><a href="#catering" class="hover:text-amber-400 transition">Private Catering</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3 -->
+        <div>
+          <h4 class="font-display font-bold text-white text-base mb-4">Contact Info</h4>
+          <ul class="space-y-2 text-sm">
+            <li><i class="fa-solid fa-phone text-brand-gold mr-2"></i> (808) 555-ALOHA</li>
+            <li><i class="fa-solid fa-envelope text-brand-gold mr-2"></i> aloha@malassadastruck.com</li>
+            <li><i class="fa-solid fa-truck text-brand-gold mr-2"></i> Honolulu, HI 96813</li>
+          </ul>
+        </div>
+
+        <!-- Col 4 Newsletter -->
+        <div>
+          <h4 class="font-display font-bold text-white text-base mb-4">Secret Menu Drops</h4>
+          <p class="text-xs text-stone-400 mb-3">Subscribe to get alerts when fresh seasonal flavors (like Ube Custard or Mango Cream) drop!</p>
+          <form onsubmit="event.preventDefault(); alert('Mahalo for subscribing!');" class="flex gap-2">
+            <input type="email" placeholder="Your email..." required class="bg-stone-800 border border-stone-700 text-white text-xs px-3 py-2 rounded-xl focus:outline-none w-full">
+            <button type="submit" class="bg-brand-gold text-stone-900 font-bold text-xs px-4 py-2 rounded-xl hover:bg-amber-400 transition">Join</button>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-4">
+        <p>© 2026 Aloha Malassadas Food Truck Oahu. All rights reserved.</p>
+        <p>Made with 🌺 in Honolulu, Hawaii</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ORDER MODAL (SIMULATED CHECKOUT) -->
+  <div id="order-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-stone-800 shadow-2xl relative animate-float-none">
+      <button onclick="closeBoxModal()" class="absolute top-4 right-4 text-stone-400 hover:text-stone-800 text-xl font-bold">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="text-center mb-6">
+        <div class="w-12 h-12 rounded-full bg-amber-100 text-brand-warm flex items-center justify-center text-2xl mx-auto mb-2">
+          <i class="fa-solid fa-box-open"></i>
+        </div>
+        <h3 class="font-display font-bold text-2xl">Confirm Truck Pickup Order</h3>
+        <p class="text-xs text-stone-500 mt-1">Pickup today @ SALT Kaka'ako (Hot & Ready)</p>
+      </div>
+
+      <div id="modal-box-summary" class="bg-amber-50 p-4 rounded-2xl border border-amber-200 mb-4 text-sm space-y-2">
+        <!-- JS filled -->
+      </div>
+
+      <form onsubmit="handleOrderSubmit(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-stone-600 mb-1">Full Name</label>
+          <input type="text" required placeholder="e.g. Malia Smith" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-stone-600 mb-1">Cell Phone (for SMS order ready alert)</label>
+          <input type="tel" required placeholder="(808) 555-0100" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-stone-600 mb-1">Estimated Pickup Time</label>
+          <select class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm">
+            <option>As soon as possible (15 mins)</option>
+            <option>30 minutes from now</option>
+            <option>1 hour from now</option>
+          </select>
+        </div>
+
+        <button type="submit" class="w-full bg-gradient-to-r from-brand-warm to-brand-gold text-white font-bold py-3 rounded-xl shadow-lg mt-2 text-sm">
+          Place Pickup Order Now
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT APP LOGIC -->
+  <script>
+    // Flavor Options Data
+    const FLAVORS = [
+      { id: 'cin-sugar', name: 'Classic Cinnamon Sugar', category: 'sugars', price: 0 },
+      { id: 'plain-sugar', name: 'White Cane Sugar', category: 'sugars', price: 0 },
+      { id: 'li-hing', name: 'Li Hing Mui Plum Dust', category: 'sugars', price: 0.25 },
+      { id: 'haupia', name: 'Haupia Coconut Cream', category: 'fillings', price: 1.00 },
+      { id: 'guava', name: 'Guava Lava Burst', category: 'fillings', price: 1.00 },
+      { id: 'ube', name: 'Royal Purple Ube Cream', category: 'fillings', price: 1.25 },
+      { id: 'lilikoi', name: 'Lilikoi Passion Fruit', category: 'fillings', price: 1.00 }
+    ];
+
+    // State Variables
+    let currentBoxCapacity = 6;
+    let selectedBoxFlavors = []; // Array of flavor objects
+
+    // DOM Ready Initialization
+    document.addEventListener('DOMContentLoaded', () => {
+      renderFlavorOptionsList();
+      updateBoxVisuals();
+
+      // Mobile Menu Toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+      }
+    });
+
+    // Menu Filter Toggle Function
+    function filterMenu(category) {
+      const cards = document.querySelectorAll('.menu-card');
+      const buttons = document.querySelectorAll('.menu-filter-btn');
+
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-brand-warm', 'text-white');
+        btn.classList.add('bg-white', 'text-stone-700');
+      });
+
+      event.target.classList.remove('bg-white', 'text-stone-700');
+      event.target.classList.add('bg-brand-warm', 'text-white');
+
+      cards.forEach(card => {
+        if (category === 'all') {
+          card.classList.remove('hidden');
+        } else if (card.classList.contains(category)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // Set Box Capacity
+    function setBoxSize(size) {
+      currentBoxCapacity = size;
+      selectedBoxFlavors = []; // Reset selections
+
+      // Update button styling
+      const btn6 = document.getElementById('box-btn-6');
+      const btn12 = document.getElementById('box-btn-12');
+
+      if (size === 6) {
+        btn6.className = "box-size-btn border-2 border-brand-warm bg-amber-50 p-4 rounded-2xl flex flex-col items-center justify-center text-center transition hover:shadow-md";
+        btn12.className = "box-size-btn border-2 border-stone-200 bg-white p-4 rounded-2xl flex flex-col items-center justify-center text-center transition hover:shadow-md";
+        document.getElementById('box-type-label').textContent = "Half Dozen";
+      } else {
+        btn12.className = "box-size-btn border-2 border-brand-warm bg-amber-50 p-4 rounded-2xl flex flex-col items-center justify-center text-center transition hover:shadow-md";
+        btn6.className = "box-size-btn border-2 border-stone-200 bg-white p-4 rounded-2xl flex flex-col items-center justify-center text-center transition hover:shadow-md";
+        document.getElementById('box-type-label').textContent = "Full Dozen";
+      }
+
+      renderFlavorOptionsList();
+      updateBoxVisuals();
+    }
+
+    // Render Options Buttons inside Builder
+    function renderFlavorOptionsList() {
+      const container = document.getElementById('flavor-options-list');
+      if (!container) return;
+
+      container.innerHTML = FLAVORS.map(flavor => {
+        const count = selectedBoxFlavors.filter(f => f.id === flavor.id).length;
+        const extraLabel = flavor.price > 0 ? `(+$${flavor.price.toFixed(2)})` : '';
+
+        return `
+          <div class="flex items-center justify-between p-3 rounded-xl border border-stone-200 hover:border-amber-300 transition bg-stone-50/50">
+            <div>
+              <div class="font-bold text-sm text-stone-800">${flavor.name} <span class="text-xs text-brand-warm font-semibold">${extraLabel}</span></div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="removeFlavorFromBox('${flavor.id}')" ${count === 0 ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-white border border-stone-300 flex items-center justify-center text-stone-700 font-bold hover:bg-stone-100 disabled:opacity-30">
+                -
+              </button>
+              <span class="w-6 text-center font-bold text-sm text-stone-800">${count}</span>
+              <button onclick="addFlavorToBox('${flavor.id}')" ${selectedBoxFlavors.length >= currentBoxCapacity ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-brand-warm text-white flex items-center justify-center font-bold hover:bg-amber-600 disabled:opacity-30">
+                +
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Add Flavor Slot
+    function addFlavorToBox(flavorId) {
+      if (selectedBoxFlavors.length >= currentBoxCapacity) return;
+      const flavor = FLAVORS.find(f => f.id === flavorId);
+      if (flavor) {
+        selectedBoxFlavors.push(flavor);
+        renderFlavorOptionsList();
+        updateBoxVisuals();
+      }
+    }
+
+    // Remove Flavor Slot
+    function removeFlavorFromBox(flavorId) {
+      const index = selectedBoxFlavors.findIndex(f => f.id === flavorId);
+      if (index !== -1) {
+        selectedBoxFlavors.splice(index, 1);
+        renderFlavorOptionsList();
+        updateBoxVisuals();
+      }
+    }
+
+    // Add Single item directly from Menu Grid
+    function addSingleToBox(flavorName, price) {
+      // Find matching flavor or default to closest
+      const flavor = FLAVORS.find(f => f.name === flavorName) || FLAVORS[0];
+      if (selectedBoxFlavors.length < currentBoxCapacity) {
+        selectedBoxFlavors.push(flavor);
+        renderFlavorOptionsList();
+        updateBoxVisuals();
+        
+        // Scroll smoothly to box builder
+        document.getElementById('builder').scrollIntoView({ behavior: 'smooth' });
+      } else {
+        alert(`Your current ${currentBoxCapacity}-pack box is full! You can switch to a Dozen box or remove an item in the Box Builder.`);
+      }
+    }
+
+    // Update Visual Grid & Prices
+    function updateBoxVisuals() {
+      const counterLabel = document.getElementById('flavor-counter');
+      const slotsContainer = document.getElementById('visual-slots-grid');
+      const submitBtn = document.getElementById('box-submit-btn');
+      const cartBadge = document.getElementById('cart-count-badge');
+
+      // Update counter text
+      counterLabel.textContent = `${selectedBoxFlavors.length} / ${currentBoxCapacity} Selected`;
+      cartBadge.textContent = selectedBoxFlavors.length;
+
+      // Calculate Prices
+      const basePrice = currentBoxCapacity === 6 ? 18.00 : 32.00;
+      const extraFillingsCost = selectedBoxFlavors.reduce((sum, item) => sum + item.price, 0);
+      const subtotal = basePrice + extraFillingsCost;
+      const tax = subtotal * 0.04712; // Hawaii tax rate
+      const total = subtotal + tax;
+
+      document.getElementById('box-subtotal-price').textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById('box-tax-price').textContent = `$${tax.toFixed(2)}`;
+      document.getElementById('box-total-price').textContent = `$${total.toFixed(2)}`;
+
+      // Render Visual Slots
+      slotsContainer.innerHTML = '';
+      for (let i = 0; i < currentBoxCapacity; i++) {
+        const item = selectedBoxFlavors[i];
+        if (item) {
+          slotsContainer.innerHTML += `
+            <div class="h-16 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-400 p-2 text-stone-900 flex flex-col justify-center items-center text-center shadow-inner relative group">
+              <span class="text-xs font-bold line-clamp-2 leading-tight">${item.name}</span>
+              <button onclick="removeFlavorFromBox('${item.id}')" class="absolute -top-1 -right-1 bg-red-500 text-white w-4 h-4 rounded-full text-[10px] flex items-center justify-center opacity-0 group-hover:opacity-100 transition">×</button>
+            </div>
+          `;
+        } else {
+          slotsContainer.innerHTML += `
+            <div class="h-16 rounded-xl border-2 border-dashed border-stone-800 flex items-center justify-center text-stone-600 text-xs font-semibold">
+              Empty
+            </div>
+          `;
+        }
+      }
+
+      // Toggle Submit button state
+      if (selectedBoxFlavors.length === currentBoxCapacity) {
+        submitBtn.disabled = false;
+        submitBtn.className = "mt-6 w-full bg-gradient-to-r from-brand-gold to-brand-warm hover:from-amber-400 hover:to-amber-600 text-stone-900 font-extrabold py-4 rounded-2xl shadow-lg transition flex items-center justify-center gap-2 cursor-pointer";
+        submitBtn.innerHTML = `<span>Complete Box ($${total.toFixed(2)})</span> <i class="fa-solid fa-arrow-right"></i>`;
+      } else {
+        submitBtn.disabled = true;
+        submitBtn.className = "mt-6 w-full bg-stone-800 text-stone-500 font-bold py-4 rounded-2xl transition flex items-center justify-center gap-2 cursor-not-allowed";
+        submitBtn.innerHTML = `<span>Select ${currentBoxCapacity - selectedBoxFlavors.length} More Malassada(s)</span>`;
+      }
+    }
+
+    // Confirm Box Order Modal Actions
+    function confirmOrder() {
+      const modal = document.getElementById('order-modal');
+      const summaryBox = document.getElementById('modal-box-summary');
+
+      // Group counts for clean display
+      const flavorCounts = {};
+      selectedBoxFlavors.forEach(f => {
+        flavorCounts[f.name] = (flavorCounts[f.name] || 0) + 1;
+      });
+
+      const itemsListHtml = Object.entries(flavorCounts)
+        .map(([name, count]) => `<div class="flex justify-between"><span>${count}x ${name}</span></div>`)
+        .join('');
+
+      const totalVal = document.getElementById('box-total-price').textContent;
+
+      summaryBox.innerHTML = `
+        <div class="font-bold border-b border-amber-200 pb-1 mb-2">Selected Flavors:</div>
+        ${itemsListHtml}
+        <div class="border-t border-amber-200 pt-2 font-bold text-brand-dark flex justify-between mt-2">
+          <span>Total Amount:</span>
+          <span class="text-brand-warm">${totalVal}</span>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openBoxModal() {
+      if (selectedBoxFlavors.length === 0) {
+        // Default to halfway fill if user opens modal directly from nav
+        addFlavorToBox('haupia');
+        addFlavorToBox('cin-sugar');
+      }
+      confirmOrder();
+    }
+
+    function closeBoxModal() {
+      const modal = document.getElementById('order-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleOrderSubmit(event) {
+      event.preventDefault();
+      alert('🌺 Mahalo! Your hot Malassada order has been placed for food truck pickup. You will receive an SMS alert when ready!');
+      closeBoxModal();
+      selectedBoxFlavors = [];
+      updateBoxVisuals();
+      renderFlavorOptionsList();
+    }
+
+    function handleCateringSubmit(event) {
+      event.preventDefault();
+      alert('🌺 Mahalo! Your event catering inquiry was received. Our team will contact you within 24 hours with a custom quote.');
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>
